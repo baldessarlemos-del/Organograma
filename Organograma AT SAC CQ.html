@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ESAF — Organograma AT · SAC · CQ</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f0f2f7;--bg2:#ffffff;--bg3:#f7f8fc;--bg4:#edf0f7;
+  --border:rgba(0,0,0,.08);--border2:rgba(0,0,0,.13);
+  --text:#1a2035;--text2:#4a5568;--text3:#9aa3b7;
+  --blue:#3d7fff;--green:#10b981;--red:#e84c5a;
+  --orange:#f0a030;--purple:#7c5ef5;--cyan:#0ea5d9;
+  --sw:224px;--hh:58px;
+  --card-w:198px;--card-h:70px;
+  --gap-y:10px;--col-gap:18px;--radius:10px;
+  --conn:rgba(61,127,255,.28);
+  --shadow:0 1px 4px rgba(0,0,0,.07);
+  --shadow-hover:0 6px 20px rgba(0,0,0,.12);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh;-webkit-font-smoothing:antialiased}
+
+/* ── SIDEBAR ── */
+.sb{position:fixed;top:0;left:0;bottom:0;width:var(--sw);background:var(--bg2);border-right:1px solid var(--border);z-index:200;display:flex;flex-direction:column;overflow-y:auto}
+.sb-logo{height:var(--hh);padding:0 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);flex-shrink:0}
+.logo-gem{width:42px;height:30px;border-radius:8px;background:linear-gradient(135deg,#3d7fff,#10b981);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;box-shadow:0 2px 8px rgba(61,127,255,.25);letter-spacing:.5px}
+.logo-t{font-size:13px;font-weight:700;color:var(--text)}.logo-s{font-size:9px;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;margin-top:1px}
+.sb-kpis{padding:14px 12px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:7px}
+.sb-kpi{background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow)}
+.kv{font-size:20px;font-weight:700;font-family:'DM Mono',monospace;line-height:1}
+.kl{font-size:9.5px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;text-align:right}
+.nl{font-size:9px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--text3);padding:10px 18px 4px}
+.leg-item{display:flex;align-items:center;gap:9px;padding:5px 10px;font-size:11px;color:var(--text2);font-weight:500;cursor:pointer;border-radius:7px;margin:1px 8px;transition:background .15s,box-shadow .15s}
+.leg-item:hover{background:var(--bg3)}
+.leg-item.filter-active{background:var(--bg4);box-shadow:inset 0 0 0 1.5px var(--border2)}
+.leg-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.card.filtered-out{opacity:.1;pointer-events:none;transition:opacity .2s}
+#clearFilter{display:none;margin:4px 10px 2px;padding:4px 12px;font-size:9.5px;font-weight:600;color:var(--blue);background:rgba(61,127,255,.08);border:1px solid rgba(61,127,255,.2);border-radius:20px;cursor:pointer;text-align:center;letter-spacing:.3px;transition:background .15s}
+#clearFilter:hover{background:rgba(61,127,255,.15)}
+.sb-foot{margin-top:auto;padding:10px 12px;border-top:1px solid var(--border);flex-shrink:0;font-size:9px;color:var(--text3);text-align:center;line-height:1.7}
+#syncStatus{font-size:8.5px;letter-spacing:.2px}
+
+/* ── MAIN ── */
+.main{margin-left:var(--sw);flex:1;display:flex;flex-direction:column}
+.topbar{height:var(--hh);background:var(--bg2);border-bottom:1px solid var(--border);padding:0 22px;display:flex;align-items:center;gap:12px}
+.tb-t{font-size:13.5px;font-weight:700;flex:1;color:var(--text)}.tb-s{font-size:10px;color:var(--text3);margin-top:2px}
+.sw-wrap{position:relative}
+.sw-wrap input{background:var(--bg3);border:1px solid var(--border2);border-radius:20px;padding:6px 12px 6px 30px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:11.5px;width:170px;outline:none;transition:all .2s}
+.sw-wrap input::placeholder{color:var(--text3)}
+.sw-wrap input:focus{background:#fff;border-color:var(--blue);width:210px;box-shadow:0 0 0 3px rgba(61,127,255,.1)}
+.sw-wrap svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:13px;color:var(--text3)}
+#scount{font-size:10px;color:var(--text3);white-space:nowrap}
+.tbtn{width:30px;height:30px;border-radius:7px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:var(--text2);transition:all .18s;flex-shrink:0}
+.tbtn:hover{background:var(--bg4);color:var(--text)}
+
+/* ── CANVAS ── */
+#scene{flex:1;overflow:hidden;cursor:grab;background:var(--bg);position:relative}
+#scene.dragging{cursor:grabbing}
+#canvas{position:absolute;transform-origin:0 0;padding:50px 70px 100px;min-width:max-content}
+#connSvg{position:absolute;top:0;left:0;pointer-events:none;overflow:visible;z-index:0}
+
+/* ── TREE LAYOUT ── */
+.org-root{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+
+/* Leader tree */
+.leader-tree{display:flex;flex-direction:column;align-items:center;gap:30px}
+.leader-row{display:flex;gap:20px;justify-content:center;align-items:flex-start}
+.leader-slot{display:flex;justify-content:center}
+
+/* Group section */
+.groups-section{display:flex;flex-direction:column;align-items:center;margin-top:0}
+.trunk-space{height:32px}/* space for the SVG trunk line */
+
+.groups-row{display:flex;align-items:flex-start;gap:var(--col-gap)}
+
+/* Collapsible group block */
+.grp-block{display:flex;flex-direction:column;align-items:center}
+.grp-header{display:flex;align-items:center;gap:7px;background:var(--bg2);border:1px solid var(--border2);border-radius:22px;padding:5px 10px 5px 14px;cursor:pointer;user-select:none;margin-bottom:10px;box-shadow:var(--shadow);transition:all .18s;white-space:nowrap}
+.grp-header:hover{background:var(--bg4);box-shadow:var(--shadow-hover);transform:translateY(-1px)}
+.grp-title{font-size:9.5px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--text)}
+.grp-count{font-size:8.5px;background:var(--bg4);border:1px solid var(--border);border-radius:10px;padding:1px 7px;color:var(--text3);font-family:'DM Mono',monospace;font-weight:500}
+.grp-toggle{background:none;border:none;cursor:pointer;font-size:11px;color:var(--text3);padding:0 1px;line-height:1;transition:transform .22s;flex-shrink:0;display:flex;align-items:center}
+.grp-block.collapsed .grp-toggle{transform:rotate(-90deg)}
+.grp-content{display:flex;flex-direction:column;align-items:center;transition:opacity .2s}
+.grp-content.hidden{display:none}
+.grp-cols{display:flex;align-items:flex-start;gap:var(--col-gap);padding:12px 16px 15px;background:rgba(0,0,0,.022);border:1px solid var(--border);border-radius:12px}
+
+/* Region columns inside groups */
+.region-col{display:flex;flex-direction:column;align-items:center;min-width:var(--card-w)}
+.region-label{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;border-radius:20px;padding:3px 12px;margin-bottom:9px;white-space:nowrap;border:1px solid}
+.col-cards{display:flex;flex-direction:column;align-items:center;gap:var(--gap-y)}
+
+/* ── CARDS ── */
+.card{width:var(--card-w);height:var(--card-h);background:var(--bg2);border:1px solid var(--border);border-left-width:3px;border-radius:var(--radius);display:flex;align-items:center;gap:9px;padding:0 10px 0 8px;cursor:pointer;position:relative;z-index:1;transition:transform .18s,box-shadow .18s,border-color .18s;user-select:none;flex-shrink:0;box-shadow:var(--shadow)}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.card:active{transform:scale(.97)}
+.card.active{border-color:var(--blue)!important;box-shadow:0 0 0 3px rgba(61,127,255,.15),var(--shadow-hover)}
+.card.highlight{border-color:var(--orange)!important;box-shadow:0 0 0 3px rgba(240,160,48,.15)}
+.card.vaga{opacity:.5;background:var(--bg3)}
+.card.ldr{width:222px;height:78px}
+.lv0{border-left-color:#1a2035}
+.lv1{border-left-color:var(--blue)}
+.lv2{border-left-color:var(--cyan)}
+.lv-at{border-left-color:#10b981}
+.lv-sac{border-left-color:#f59e0b}
+.lv-sgq{border-left-color:#6366f1}
+.lv-cq{border-left-color:#3b82f6}
+.lv-pvc{border-left-color:#14b8a6}
+.lv-cqadm{border-left-color:#8b5cf6}
+.lv-fi{border-left-color:#06b6d4}
+.lv-fi2{border-left-color:#0284c7}
+.lv-fi3{border-left-color:#38bdf8}
+.lv-co{border-left-color:#84cc16}
+.lv-co2{border-left-color:#16a34a}
+.lv-sp{border-left-color:#ef4444}
+.lv-sp2{border-left-color:#fb923c}
+.lv-ne{border-left-color:#a855f7}
+.lv-cqext{border-left-color:#ec4899}
+.avatar{width:38px;height:38px;border-radius:50%;flex-shrink:0;background:var(--bg4);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--text2)}
+.card.ldr .avatar{width:46px;height:46px;font-size:15px}
+.card-info{flex:1;min-width:0}
+.card-name{font-size:10.5px;font-weight:700;color:var(--text);line-height:1.3;word-break:break-word}
+.card.ldr .card-name{font-size:12.5px}
+.card-role{font-size:8.5px;color:var(--text3);margin-top:2px;text-transform:uppercase;letter-spacing:.3px;font-weight:500}
+.dept-badge{position:absolute;bottom:4px;right:7px;font-family:'DM Mono',monospace;font-size:7px;font-weight:500;background:var(--bg4);border:1px solid var(--border);border-radius:3px;padding:1px 4px;color:var(--text3)}
+.placa-tag{position:absolute;top:4px;right:7px;font-family:'DM Mono',monospace;font-size:7px;color:var(--text3);opacity:.8;font-weight:500}
+
+/* ── ZOOM ── */
+.zoom-wrap{position:fixed;bottom:22px;left:calc(var(--sw)+14px);z-index:300;display:flex;flex-direction:column;gap:5px}
+.zbtn{width:32px;height:32px;background:var(--bg2);border:1px solid var(--border2);border-radius:8px;color:var(--text2);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .18s;box-shadow:var(--shadow)}
+.zbtn:hover{background:var(--bg4);color:var(--text)}
+.zlabel{background:var(--bg2);color:var(--text3);font-size:9px;font-family:'DM Mono',monospace;border-radius:7px;text-align:center;padding:3px 2px;border:1px solid var(--border);box-shadow:var(--shadow)}
+
+/* ── PANEL ── */
+#panel{position:fixed;right:-340px;top:0;width:310px;height:100vh;background:var(--bg2);border-left:1px solid var(--border2);transition:right .28s cubic-bezier(.4,0,.2,1);z-index:500;overflow-y:auto;display:flex;flex-direction:column;box-shadow:-4px 0 20px rgba(0,0,0,.07)}
+#panel.open{right:0}
+.ph{padding:18px 16px 14px;display:flex;align-items:flex-start;gap:12px;border-bottom:1px solid var(--border)}
+.ph-av{width:46px;height:46px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff}
+.ph-name{font-size:13.5px;font-weight:700;color:var(--text);line-height:1.2}
+.ph-role{font-size:9.5px;color:var(--text3);margin-top:3px;text-transform:uppercase;letter-spacing:.3px}
+.ph-close{margin-left:auto;background:var(--bg3);border:1px solid var(--border);width:26px;height:26px;border-radius:7px;cursor:pointer;font-size:13px;color:var(--text2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ph-close:hover{background:var(--bg4)}
+.pb{padding:14px 16px;flex:1}
+.pb-row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.pb-row:last-child{border:none}
+.pb-ic{width:28px;height:28px;background:var(--bg3);border:1px solid var(--border);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pb-ic svg{width:12px;color:var(--blue)}
+.pb-lbl{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.4px;font-weight:600}
+.pb-val{font-size:13px;font-weight:600;color:var(--text);margin-top:2px}
+.pb-val.mono{font-family:'DM Mono',monospace;font-size:12px;color:var(--blue)}
+
+/* ── BREADCRUMB ── */
+#breadcrumb{position:fixed;bottom:0;left:var(--sw);right:0;z-index:100;background:var(--bg2);border-top:1px solid var(--border);padding:5px 22px;font-size:10.5px;color:var(--text3);display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:28px}
+#breadcrumb .bc-name{color:var(--text);font-weight:600}
+#breadcrumb .bc-sep{opacity:.35}
+
+/* ── MOBILE ── */
+#mobileView,#mobBar{display:none}
+@media(max-width:768px){
+  :root{--hh:56px}
+  .sb,.zoom-wrap,#breadcrumb{display:none!important}
+  .main{margin-left:0}
+  #scene{display:none!important}
+  #panel{width:100%;border-radius:0}
+  #mobileView{display:block;position:fixed;top:0;left:0;right:0;bottom:0;padding-top:var(--hh);overflow-y:auto;background:var(--bg);z-index:1}
+  .mob-inner{padding:12px 12px 90px}
+  .mob-leaders{display:flex;flex-direction:column;gap:9px;margin-bottom:16px}
+  .mob-leaders .card{width:100%;height:auto;min-height:62px;border-radius:12px;padding:10px 14px 10px 10px}
+  .mob-section{background:var(--bg2);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;overflow:hidden;box-shadow:var(--shadow)}
+  .mob-section-head{display:flex;align-items:center;padding:12px 14px;cursor:pointer;gap:8px;user-select:none;-webkit-tap-highlight-color:transparent}
+  .mob-section.open .mob-section-head{border-bottom:1px solid var(--border)}
+  .mob-section-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+  .mob-section-title{flex:1;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text)}
+  .mob-section-badge{font-size:10px;font-weight:600;background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:2px 9px;color:var(--text2);white-space:nowrap}
+  .mob-chevron{font-size:13px;color:var(--text3);transition:transform .25s;flex-shrink:0}
+  .mob-section.open .mob-chevron{transform:rotate(180deg)}
+  .mob-section-body{display:none;flex-direction:column;gap:7px;padding:9px}
+  .mob-section.open .mob-section-body{display:flex}
+  .mob-section-body .card{width:100%;height:auto;min-height:58px;border-radius:10px;padding:10px 12px 10px 10px}
+  .mob-section-body .dept-badge{position:static;display:inline-block;margin-top:5px}
+  .mob-group{border:1px solid var(--border2);border-radius:14px;overflow:hidden;margin-bottom:10px;box-shadow:var(--shadow)}
+  .mob-group-label{background:var(--bg3);color:var(--text);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:9px 14px;border-bottom:1px solid var(--border)}
+  .mob-group .mob-section{border-radius:0;border:none;border-bottom:1px solid var(--border);box-shadow:none}
+  .mob-group .mob-section:last-child{border-bottom:none}
+  #mobBar{display:flex!important;position:fixed;bottom:0;left:0;right:0;z-index:400;background:var(--bg2);border-top:1px solid var(--border);padding:9px 14px;align-items:center;justify-content:space-between;gap:8px}
+  #mobBarSearch{flex:1;position:relative}
+  #mobBarSearch svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:13px;color:var(--text3)}
+  #mobSi{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:20px;padding:7px 14px 7px 30px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:12px;outline:none}
+  #mobSi::placeholder{color:var(--text3)}
+  #mobSi:focus{background:#fff;border-color:var(--blue)}
+  #mobResult{font-size:10px;color:var(--text3);white-space:nowrap}
+  .mob-icon-btn{width:34px;height:34px;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;color:var(--text2);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  /* Mobile leader hierarchy */
+  .mob-ldr-chain{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:16px}
+  .mob-ldr-row{display:flex;align-items:center;gap:8px}
+  .mob-ldr-line{width:2px;height:14px;background:rgba(61,127,255,.3);margin-left:28px}
+}
+@page{size:landscape;margin:10mm}
+@media print{
+  .sb,.zoom-wrap,#panel,#breadcrumb,#mobileView,#mobBar,.topbar{display:none!important}
+  body{display:block!important;background:#fff!important}
+  .main{margin-left:0!important}
+  #scene{position:static!important;overflow:visible!important;display:block!important;height:auto!important;min-height:0!important}
+  #canvas{transform:scale(.55)!important;transform-origin:top left!important;position:static!important;padding:0!important}
+  .card.filtered-out{opacity:1!important;pointer-events:auto!important}
+  .grp-content.hidden{display:flex!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ── LOGIN OVERLAY ── -->
+
+<!-- SIDEBAR -->
+<aside class="sb">
+  <div class="sb-logo">
+    <div class="logo-gem">ESAF</div>
+    <div>
+      <div class="logo-t">ESAF</div>
+      <div class="logo-s">Organograma</div>
+    </div>
+  </div>
+  <div class="sb-kpis" id="sbKpis"></div>
+  <div class="nl">Setores · Matriz</div>
+  <div class="leg-item" data-filter="AT" onclick="setFilter('AT')"><div class="leg-dot" style="background:#10b981"></div>AT — Assistência Técnica</div>
+  <div class="leg-item" data-filter="SAC" onclick="setFilter('SAC')"><div class="leg-dot" style="background:#f59e0b"></div>SAC</div>
+  <div class="leg-item" data-filter="SGQ" onclick="setFilter('SGQ')"><div class="leg-dot" style="background:#6366f1"></div>SGQ</div>
+  <div class="leg-item" data-filter="CQ" onclick="setFilter('CQ')"><div class="leg-dot" style="background:#3b82f6"></div>CQ — Controle de Qualidade</div>
+  <div class="nl" style="margin-top:4px">Externo · Campo</div>
+  <div class="leg-item" data-filter="rscpr" onclick="setFilter('rscpr')"><div class="leg-dot" style="background:#06b6d4"></div>RS, SC e PR</div>
+  <div class="leg-item" data-filter="co" onclick="setFilter('co')"><div class="leg-dot" style="background:#84cc16"></div>Centro Oeste</div>
+  <div class="leg-item" data-filter="sp" onclick="setFilter('sp')"><div class="leg-dot" style="background:#ef4444"></div>São Paulo</div>
+  <div class="leg-item" data-filter="ne" onclick="setFilter('ne')"><div class="leg-dot" style="background:#a855f7"></div>Nordeste</div>
+  <div class="leg-item" data-filter="cqext" onclick="setFilter('cqext')"><div class="leg-dot" style="background:#ec4899"></div>CQ Externo</div>
+  <div id="clearFilter" onclick="setFilter(null)">&#x2715; Limpar filtro</div>
+  <div id="diagMsg" style="display:none;margin:6px 10px;padding:6px 10px;background:#fff3cd;border:1px solid #f0a030;border-radius:7px;font-size:9px;color:#7a4f00;word-break:break-all;line-height:1.5"></div>
+  <div class="sb-foot">
+    <div id="syncStatus">&#9679; Carregando...</div>
+    <div>Atualizado <span id="lastUpdated">—</span></div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div>
+      <div class="tb-t">Organograma AT · SAC · CQ</div>
+      <div class="tb-s">Arraste para navegar · Scroll para zoom · Clique no grupo para encolher</div>
+    </div>
+    <div class="sw-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+      <input id="si" type="text" placeholder="Buscar nome, cargo…" autocomplete="off">
+    </div>
+    <span id="scount"></span>
+    <div class="tbtn" id="refreshBtn" onclick="manualRefresh()" title="Atualizar dados do SharePoint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+    </div>
+    <div class="tbtn" onclick="window.print()" title="Imprimir">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    </div>
+  </div>
+  <div id="scene">
+    <div id="canvas">
+      <svg id="connSvg" width="0" height="0"></svg>
+    </div>
+  </div>
+</div>
+
+<!-- MOBILE VIEW -->
+<div id="mobileView"><div class="mob-inner" id="mobInner"></div></div>
+
+<!-- DETAIL PANEL -->
+<div id="panel">
+  <div class="ph">
+    <div class="ph-av" id="pAv"></div>
+    <div style="flex:1">
+      <div class="ph-name" id="pName"></div>
+      <div class="ph-role" id="pRole"></div>
+    </div>
+    <button class="ph-close" onclick="closePanel()">&#x2715;</button>
+  </div>
+  <div class="pb" id="pBody"></div>
+</div>
+
+<!-- ZOOM CONTROLS -->
+<div class="zoom-wrap">
+  <div class="zbtn" onclick="doZoom(.1)">+</div>
+  <div class="zlabel" id="zl">100%</div>
+  <div class="zbtn" onclick="doZoom(-.1)">&minus;</div>
+  <div class="zbtn" style="font-size:12px" onclick="fit()" title="Ajustar">&#x229E;</div>
+  <div class="zbtn" style="font-size:12px" onclick="resetView()" title="Reset">&#x21BA;</div>
+</div>
+
+<!-- BREADCRUMB -->
+<div id="breadcrumb"><span class="bc-name">ESAF</span></div>
+
+<!-- MOBILE BAR -->
+<div id="mobBar">
+  <div id="mobBarSearch">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+    <input id="mobSi" type="search" placeholder="Buscar nome, área…" autocomplete="off">
+  </div>
+  <span id="mobResult"></span>
+  <button class="mob-icon-btn" onclick="expandAll()" title="Expandir">&#x229E;</button>
+  <button class="mob-icon-btn" onclick="collapseAll()" title="Recolher">&#x229F;</button>
+</div>
+
+<script>
+// ════════ POWER AUTOMATE — URL pública do flow (sem login) ════════
+var FLOW_URL = 'https://defaulte1a790563a40425083e08cfb2f1dc2.66.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/00f29977c54d4f87a6d298e779926b7f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=UJ9NAvnk9QlgiRXL1HWcghvM1BkNziwoTDBx6_oEGws';
+
+
+// ════════ DATA — preenchido 100% pela API ════════
+var LEADERS = [];
+var LEADER_NIVELS  = ['lv0','lv1','lv2'];
+var LEADER_DEPTS   = ['AT/SAC/CQ','AT/SAC/CQ','AT'];
+
+var REGIONS = [
+  // ── MATRIZ ──
+  { id:'r-mat',      label:'AT — ADM',                  colorClass:'lv-at',    dot:'#10b981', grupo:'matriz',    filterKey:'AT',    pessoas:[] },
+  { id:'r-sac',      label:'SAC — ADM',                 colorClass:'lv-sac',   dot:'#f59e0b', grupo:'matriz',    filterKey:'SAC',   pessoas:[] },
+  { id:'r-sgq',      label:'SGQ — ADM',                 colorClass:'lv-sgq',   dot:'#6366f1', grupo:'matriz',    filterKey:'SGQ',   pessoas:[] },
+  { id:'r-alu',      label:'CQ — ALUMÍNIO',             colorClass:'lv-cq',    dot:'#3b82f6', grupo:'matriz',    filterKey:'CQ',    pessoas:[] },
+  { id:'r-pvc',      label:'CQ — PVC/PLÁSTICO',         colorClass:'lv-pvc',   dot:'#14b8a6', grupo:'matriz',    filterKey:'CQ',    pessoas:[] },
+  { id:'r-cqadm',    label:'CQ — ADM',                  colorClass:'lv-cqadm', dot:'#8b5cf6', grupo:'matriz',    filterKey:'CQ',    pessoas:[] },
+  // ── EXTERNO RS/SC/PR ──
+  { id:'r-fi-rs',    label:'Fiscal RS + NE',            colorClass:'lv-fi',    dot:'#06b6d4', grupo:'ext-rscpr', filterKey:'rscpr', pessoas:[] },
+  { id:'r-fi-sc',    label:'Fiscal SC e PR',            colorClass:'lv-fi2',   dot:'#0284c7', grupo:'ext-rscpr', filterKey:'rscpr', pessoas:[] },
+  { id:'r-rscpr-tec',label:'Líder / Técnico',           colorClass:'lv-fi3',   dot:'#38bdf8', grupo:'ext-rscpr', filterKey:'rscpr', pessoas:[] },
+  // ── EXTERNO CENTRO OESTE ──
+  { id:'r-co-a',     label:'Fiscal',                    colorClass:'lv-co',    dot:'#84cc16', grupo:'ext-co',    filterKey:'co',    pessoas:[] },
+  { id:'r-co-b',     label:'Técnico',                   colorClass:'lv-co2',   dot:'#16a34a', grupo:'ext-co',    filterKey:'co',    pessoas:[] },
+  // ── EXTERNO SÃO PAULO ──
+  { id:'r-sp-a',     label:'Consultor / Fiscal / Aux.', colorClass:'lv-sp',    dot:'#ef4444', grupo:'ext-sp',    filterKey:'sp',    pessoas:[] },
+  { id:'r-sp-b',     label:'Técnico',                   colorClass:'lv-sp2',   dot:'#fb923c', grupo:'ext-sp',    filterKey:'sp',    pessoas:[] },
+  // ── EXTERNO NORDESTE ──
+  { id:'r-ne',       label:'Fiscal / Técnico',          colorClass:'lv-ne',    dot:'#a855f7', grupo:'ext-ne',    filterKey:'ne',    pessoas:[] },
+  // ── CQ EXTERNO ──
+  { id:'r-cqext',    label:'CQ Externo',                colorClass:'lv-cqext', dot:'#ec4899', grupo:'cq-ext',    filterKey:'cqext', pessoas:[] },
+];
+
+var GROUP_LABEL = {
+  'matriz':    'MATRIZ',
+  'ext-rscpr': 'RS · SC · PR',
+  'ext-co':    'CENTRO OESTE',
+  'ext-sp':    'SÃO PAULO',
+  'ext-ne':    'NORDESTE',
+  'cq-ext':    'CQ EXTERNO',
+};
+var COL_LABELS = {
+  'ext-rscpr': ['Fiscal RS + NE', 'Fiscal SC e PR', 'Líder / Técnico'],
+  'ext-co':    ['Fiscal', 'Técnico'],
+  'ext-sp':    ['Consultor / Fiscal / Aux.', 'Técnico'],
+  'ext-ne':    ['Fiscal / Técnico'],
+  'cq-ext':    ['CQ Externo'],
+};
+
+// ════════ STATE ════════
+var allPeople = {};
+var collapsed = {};
+var sc = 1, tx = 0, ty = 0, drag = false, sx, sy, stx, sty;
+
+// ════════ UTILS ════════
+function initials(name) {
+  if (!name || name === 'VAGA EM ABERTO') return '?';
+  var p = name.trim().split(' ').filter(Boolean);
+  return p.length === 1 ? p[0][0] : (p[0][0] + p[p.length-1][0]);
+}
+function isMobile() { return window.innerWidth <= 768; }
+
+// ════════ KPIs ════════
+function renderKPIs() {
+  var total = LEADERS.length, vagas = 0;
+  REGIONS.forEach(function(r){ r.pessoas.forEach(function(p){ p.vaga ? vagas++ : total++; }); });
+  var kpis = [
+    { v:total, l:'Colaboradores', c:'var(--blue)' },
+    { v:vagas, l:'Vagas',         c:'var(--orange)' },
+    { v:REGIONS.length, l:'Regiões', c:'var(--green)' },
+  ];
+  document.getElementById('sbKpis').innerHTML = kpis.map(function(k){
+    return '<div class="sb-kpi"><div class="kv" style="color:'+k.c+'">'+k.v+'</div><div class="kl">'+k.l+'</div></div>';
+  }).join('');
+}
+
+// ════════ CARD HTML ════════
+function cardHTML(p, cls, pfx) {
+  cls  = cls  || 'lv-at';
+  pfx  = pfx  || 'c';
+  allPeople[p.id] = p;
+  var vaga  = p.vaga ? ' vaga' : '';
+  var ldr   = pfx === 'ldr' ? ' ldr' : '';
+  var placa = p.placa ? '<div class="placa-tag">'+p.placa+'</div>' : '';
+  return '<div class="card '+cls+vaga+ldr+'" id="'+pfx+'-'+p.id+'" onclick="selectCard(\''+p.id+'\',event)">'+
+    '<div class="avatar">'+initials(p.nome)+'</div>'+
+    '<div class="card-info">'+
+      '<div class="card-name">'+(p.vaga?'Vaga em Aberto':p.nome)+'</div>'+
+      '<div class="card-role">'+p.cargo+'</div>'+
+    '</div>'+
+    placa+
+    '<div class="dept-badge">'+p.dept+'</div>'+
+  '</div>';
+}
+
+// ════════ GROUP ORDER ════════
+function getOrder() {
+  var seen = {}, order = [];
+  REGIONS.forEach(function(r){
+    if (r.grupo) {
+      if (!seen[r.grupo]) { seen[r.grupo]=true; order.push({type:'group', grupo:r.grupo}); }
+    } else { order.push({type:'single', reg:r}); }
+  });
+  return order;
+}
+
+// ════════ TOGGLE GROUP ════════
+function toggleGroup(gid) {
+  collapsed[gid] = !collapsed[gid];
+  var content = document.getElementById('gc-'+gid);
+  var block   = document.getElementById('gb-'+gid);
+  if (!content || !block) return;
+  if (collapsed[gid]) {
+    content.classList.add('hidden');
+    block.classList.add('collapsed');
+  } else {
+    content.classList.remove('hidden');
+    block.classList.remove('collapsed');
+  }
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ drawConnectors(); }); });
+}
+
+// ════════ BUILD DESKTOP ════════
+function buildDesktop() {
+  // Leader tree – grouped by hierarchy level
+  var ldLevels = {};
+  LEADERS.forEach(function(l) {
+    allPeople[l.id] = l;
+    if (!ldLevels[l.level]) ldLevels[l.level] = [];
+    ldLevels[l.level].push(l);
+  });
+  var html = '<div class="leader-tree">';
+  Object.keys(ldLevels).sort(function(a,b){return a-b;}).forEach(function(lvl) {
+    html += '<div class="leader-row">';
+    ldLevels[lvl].forEach(function(l) {
+      html += '<div class="leader-slot">'+cardHTML(l, l.nivel, 'ldr')+'</div>';
+    });
+    html += '</div>';
+  });
+  html += '</div>';
+
+  // Groups section
+  html += '<div class="groups-section"><div class="trunk-space"></div><div class="groups-row" id="groupsRow">';
+
+  getOrder().forEach(function(item){
+    var gid    = item.type==='group' ? item.grupo : item.reg.id;
+    var label  = item.type==='group' ? (GROUP_LABEL[gid]||gid) : item.reg.label;
+    var regs   = item.type==='group' ? REGIONS.filter(function(r){ return r.grupo===gid; }) : [item.reg];
+    var colLbls= item.type==='group' ? (COL_LABELS[gid]||[]) : [];
+
+    // Count people
+    var ativos = 0, vagas = 0;
+    regs.forEach(function(r){ r.pessoas.forEach(function(p){ p.vaga ? vagas++ : ativos++; }); });
+    var countTxt = ativos + (vagas ? ' +'+vagas+'v' : '');
+
+    html += '<div class="grp-block" id="gb-'+gid+'">';
+    html += '<div class="grp-header" onclick="toggleGroup(\''+gid+'\')">'+
+      '<span class="grp-title">'+label+'</span>'+
+      '<span class="grp-count">'+countTxt+'</span>'+
+      '<span class="grp-toggle">&#9662;</span>'+
+    '</div>';
+    html += '<div class="grp-content" id="gc-'+gid+'"><div class="grp-cols">';
+
+    regs.forEach(function(reg, ri){
+      var subLbl = item.tipo==='single' ? reg.label : (colLbls[ri]||reg.label);
+      // For grupo='matriz' use reg.label, else use colLbls
+      if (item.type==='group' && item.grupo==='matriz') subLbl = reg.label;
+      else if (item.type==='group') subLbl = colLbls[ri]||reg.label;
+      else subLbl = reg.label;
+
+      html += '<div class="region-col" id="'+reg.id+'">'+
+        '<div class="region-label" style="background:'+reg.dot+'1a;border-color:'+reg.dot+'55;color:'+reg.dot+'">'+subLbl+'</div>'+
+        '<div class="col-cards">';
+      reg.pessoas.forEach(function(p){ html += cardHTML(p, reg.colorClass); });
+      html += '</div></div>';
+    });
+
+    html += '</div></div></div>'; // grp-cols, grp-content, grp-block
+  });
+
+  html += '</div></div>'; // groups-row, groups-section
+
+  var wrapper = document.getElementById('orgWrapper');
+  if (!wrapper) {
+    wrapper = document.createElement('div');
+    wrapper.id = 'orgWrapper';
+    document.getElementById('canvas').appendChild(wrapper);
+  }
+  wrapper.innerHTML = '<div class="org-root">'+html+'</div>';
+}
+
+// ════════ SVG CONNECTORS ════════
+function drawConnectors() {
+  var svg    = document.getElementById('connSvg');
+  var canvas = document.getElementById('canvas');
+  if (!svg || !canvas) return;
+
+  var cRect  = canvas.getBoundingClientRect();
+
+  // Get element rect in canvas-local coords
+  function rc(el) {
+    if (!el) return null;
+    var r = el.getBoundingClientRect();
+    return {
+      x:  (r.left   - cRect.left) / sc,
+      y:  (r.top    - cRect.top)  / sc,
+      x2: (r.right  - cRect.left) / sc,
+      y2: (r.bottom - cRect.top)  / sc,
+      cx: (r.left + r.width/2  - cRect.left) / sc,
+      cy: (r.top  + r.height/2 - cRect.top)  / sc,
+    };
+  }
+
+  var STROKE  = 'rgba(61,127,255,.3)';
+  var SW      = '1.8';
+  var R       = '5'; // corner radius for elbows
+
+  function path(d) {
+    var p = document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d', d);
+    p.setAttribute('stroke', STROKE);
+    p.setAttribute('stroke-width', SW);
+    p.setAttribute('fill', 'none');
+    p.setAttribute('stroke-linecap', 'round');
+    p.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(p);
+  }
+
+  svg.innerHTML = '';
+
+  // Determine SVG size from canvas content
+  var wrapper = document.getElementById('orgWrapper');
+  if (wrapper) {
+    var wr = wrapper.getBoundingClientRect();
+    var w = (wr.width  / sc) + 140;
+    var h = (wr.height / sc) + 140;
+    svg.setAttribute('width',  w);
+    svg.setAttribute('height', h);
+  }
+
+  // 1. Leader tree connections: parent → children (elbow connectors)
+  LEADERS.forEach(function(l) {
+    if (!l.parentId) return;
+    var parentEl = document.getElementById('ldr-' + l.parentId);
+    var childEl  = document.getElementById('ldr-' + l.id);
+    if (!parentEl || !childEl) return;
+    var a = rc(parentEl), b = rc(childEl);
+    var midY = (a.y2 + b.y) / 2;
+    path('M'+a.cx+','+a.y2+' L'+a.cx+','+midY+' L'+b.cx+','+midY+' L'+b.cx+','+b.y);
+  });
+
+  // 2. Branch from bottom-level leaders to group headers
+  var maxLevel = 0;
+  LEADERS.forEach(function(l) { if (l.level > maxLevel) maxLevel = l.level; });
+  var bottomLeaders = LEADERS.filter(function(l) { return l.level === maxLevel; });
+  var bottomEls = bottomLeaders.map(function(l) {
+    return rc(document.getElementById('ldr-' + l.id));
+  }).filter(Boolean);
+  if (!bottomEls.length) return;
+
+  var trunkCx, trunkY2;
+  if (bottomEls.length === 1) {
+    trunkCx = bottomEls[0].cx;
+    trunkY2 = bottomEls[0].y2;
+  } else {
+    var leftCx  = Math.min.apply(null, bottomEls.map(function(r){return r.cx;}));
+    var rightCx = Math.max.apply(null, bottomEls.map(function(r){return r.cx;}));
+    trunkCx = (leftCx + rightCx) / 2;
+    trunkY2 = Math.max.apply(null, bottomEls.map(function(r){return r.y2;}));
+    path('M'+leftCx+','+trunkY2+' L'+rightCx+','+trunkY2);
+  }
+  var ldrRect = { cx: trunkCx, y2: trunkY2 };
+
+  // Collect visible group headers
+  var headers = [];
+  getOrder().forEach(function(item){
+    var gid = item.type==='group' ? item.grupo : item.reg.id;
+    var hdr = document.querySelector('#gb-'+gid+' .grp-header');
+    if (hdr) headers.push({ el: hdr, rect: rc(hdr) });
+  });
+  if (!headers.length) return;
+
+  var railY = ldrRect.y2 + (headers[0].rect.y - ldrRect.y2) * 0.55;
+  var leftX  = headers[0].rect.cx;
+  var rightX = headers[headers.length-1].rect.cx;
+
+  // Vertical trunk from l2 bottom to rail
+  path('M'+ldrRect.cx+','+ldrRect.y2+' L'+ldrRect.cx+','+railY);
+
+  if (headers.length === 1) {
+    // Single group: straight line
+    path('M'+headers[0].rect.cx+','+railY+' L'+headers[0].rect.cx+','+headers[0].rect.y);
+  } else {
+    // Horizontal rail
+    path('M'+leftX+','+railY+' L'+rightX+','+railY);
+    // Vertical drop to each header
+    headers.forEach(function(h){
+      path('M'+h.rect.cx+','+railY+' L'+h.rect.cx+','+h.rect.y);
+    });
+  }
+}
+
+// ════════ BUILD MOBILE ════════
+function buildMobile() {
+  var container = document.getElementById('mobInner');
+  var html = '';
+
+  // Leader hierarchy list
+  html += '<div class="mob-ldr-chain">';
+  LEADERS.forEach(function(l, i){
+    allPeople[l.id] = l;
+    if (i > 0) html += '<div class="mob-ldr-line"></div>';
+    html += '<div class="mob-ldr-row">'+
+      '<div class="card '+l.nivel+' ldr" id="m-'+l.id+'" onclick="selectCard(\''+l.id+'\',event)" style="width:100%;height:auto;min-height:62px;border-radius:12px;padding:10px 14px 10px 10px">'+
+        '<div class="avatar">'+initials(l.nome)+'</div>'+
+        '<div class="card-info"><div class="card-name">'+l.nome+'</div><div class="card-role">'+l.cargo+'</div></div>'+
+        '<div class="dept-badge">'+l.dept+'</div>'+
+      '</div>'+
+    '</div>';
+  });
+  html += '</div>';
+
+  function mobSection(reg, subTitle, open) {
+    var ativos = reg.pessoas.filter(function(p){ return !p.vaga; }).length;
+    var vg     = reg.pessoas.filter(function(p){ return  p.vaga; }).length;
+    var badge  = ativos + (vg ? ' +'+vg+'v' : '');
+    var s = '<div class="mob-section'+(open?' open':'')+'" id="ms-'+reg.id+'">'+
+      '<div class="mob-section-head" onclick="toggleSection(\'ms-'+reg.id+'\')">'+
+        '<div class="mob-section-dot" style="background:'+reg.dot+'"></div>'+
+        '<span class="mob-section-title">'+subTitle+'</span>'+
+        '<span class="mob-section-badge">'+badge+'</span>'+
+        '<span class="mob-chevron">&#9662;</span>'+
+      '</div><div class="mob-section-body">';
+    reg.pessoas.forEach(function(p){
+      allPeople[p.id] = p;
+      var cls = p.colorClass || reg.colorClass;
+      s += '<div class="card '+cls+(p.vaga?' vaga':'')+'" id="m-'+p.id+'" onclick="selectCard(\''+p.id+'\',event)">'+
+        '<div class="avatar">'+initials(p.nome)+'</div>'+
+        '<div class="card-info">'+
+          '<div class="card-name">'+(p.vaga?'Vaga em Aberto':p.nome)+'</div>'+
+          '<div class="card-role">'+p.cargo+'</div>'+
+          (p.placa?'<div class="dept-badge" style="position:static;display:inline-block;margin-top:4px;font-size:8px">'+p.placa+'</div>':'')+
+        '</div>'+
+        '<div class="dept-badge" style="position:static;display:inline-block;margin-top:4px">'+p.dept+'</div>'+
+      '</div>';
+    });
+    s += '</div></div>';
+    return s;
+  }
+
+  var MOB_COL_LABELS = {
+    'ext-rscpr': ['Fiscal RS + NE', 'Fiscal SC e PR', 'Líder / Técnico'],
+    'ext-co':    ['Fiscal', 'Técnico'],
+    'ext-sp':    ['Consultor / Fiscal / Aux.', 'Técnico'],
+    'ext-ne':    ['Fiscal / Técnico'],
+    'cq-ext':    ['CQ Externo'],
+  };
+
+  getOrder().forEach(function(item){
+    if (item.type === 'group') {
+      var grupo = item.grupo;
+      var regs  = REGIONS.filter(function(r){ return r.grupo===grupo; });
+      var glabel = GROUP_LABEL[grupo] || grupo;
+      var colLbls = MOB_COL_LABELS[grupo] || [];
+      html += '<div class="mob-group"><div class="mob-group-label">'+glabel+'</div>';
+      regs.forEach(function(reg, ri){
+        var subTitle = grupo==='matriz' ? reg.label : (colLbls[ri]||reg.label);
+        html += mobSection(reg, subTitle, ri===0);
+      });
+      html += '</div>';
+    } else {
+      html += mobSection(item.reg, item.reg.label, false);
+    }
+  });
+  container.innerHTML = html;
+}
+
+function toggleSection(id){ var el=document.getElementById(id); if(el) el.classList.toggle('open'); }
+function expandAll()  { document.querySelectorAll('.mob-section').forEach(function(e){ e.classList.add('open'); }); }
+function collapseAll(){ document.querySelectorAll('.mob-section').forEach(function(e){ e.classList.remove('open'); }); }
+
+// ════════ SIDEBAR FILTER ════════
+var activeFilter = null;
+
+function setFilter(key) {
+  activeFilter = (activeFilter === key) ? null : key;
+  applyFilter();
+}
+
+function applyFilter() {
+  // Update sidebar active states
+  document.querySelectorAll('.leg-item[data-filter]').forEach(function(el) {
+    el.classList.toggle('filter-active', el.getAttribute('data-filter') === activeFilter);
+  });
+  var clearBtn = document.getElementById('clearFilter');
+  if (clearBtn) clearBtn.style.display = activeFilter ? '' : 'none';
+
+  if (!activeFilter) {
+    document.querySelectorAll('.card').forEach(function(c) { c.classList.remove('filtered-out'); });
+    return;
+  }
+
+  // Build set of IDs that match the active filter
+  var matchIds = {};
+  LEADERS.forEach(function(l) { matchIds[l.id] = true; }); // leaders always visible
+
+  REGIONS.forEach(function(r) {
+    if (r.filterKey === activeFilter) {
+      r.pessoas.forEach(function(p) { matchIds[p.id] = true; });
+    }
+  });
+
+  Object.keys(allPeople).forEach(function(id) {
+    var match = !!matchIds[id];
+    ['c-','ldr-','m-'].forEach(function(pfx) {
+      var el = document.getElementById(pfx+id);
+      if (el) el.classList.toggle('filtered-out', !match);
+    });
+  });
+}
+
+// ════════ SHAREPOINT REAL-TIME FETCH ════════
+var isLive = false;
+
+function getTimeStr() {
+  var d = new Date();
+  return d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0');
+}
+
+function setSyncStatus(live, label) {
+  isLive = live;
+  var el = document.getElementById('syncStatus');
+  var lu = document.getElementById('lastUpdated');
+  if (el) {
+    el.innerHTML = live
+      ? '<span style="color:#10b981">&#9679;</span> Ao vivo (SharePoint)'
+      : '<span style="color:#f59e0b">&#9679;</span> Dados locais';
+  }
+  if (lu && label) lu.textContent = label;
+  var btn = document.getElementById('refreshBtn');
+  if (btn) btn.style.opacity = live ? '1' : '.4';
+}
+
+function categorize(ab, grupo, cargo) {
+  if (!ab) return null;
+  if (ab === 'MATRIZ ADM' || ab === 'MATRIZ - ADM') {
+    if (grupo === 'AT') return 'r-mat';
+    if (grupo === 'SAC') return 'r-sac';
+    if (grupo === 'SGQ') return 'r-sgq';
+    if (grupo === 'CQ') return 'r-cqadm';
+  }
+  if (ab.indexOf('ALUMINIO') !== -1 || ab.indexOf('ALUMÍNIO') !== -1) return 'r-alu';
+  if (ab.indexOf('PLASTICO') !== -1 || ab.indexOf('PLÁSTICO') !== -1 || ab.indexOf('PVC') !== -1) return 'r-pvc';
+  if (ab.indexOf('NORTE/NORDESTE') !== -1 || ab.indexOf('RS E NORTE') !== -1) return 'r-fi-rs';
+  if (ab === 'EXTERNO - SC E PR') return 'r-fi-sc';
+  if (ab === 'EXTERNO - RS, SC E PR') return 'r-rscpr-tec';
+  if (ab === 'EXTERNO - CENTRO OESTE') {
+    return (cargo.indexOf('FISCAL') !== -1) ? 'r-co-a' : 'r-co-b';
+  }
+  if (ab === 'EXTERNO - SP') {
+    return (cargo === 'TECNICO' || cargo === 'TÉCNICO') ? 'r-sp-b' : 'r-sp-a';
+  }
+  if (ab.indexOf('NORDESTE') !== -1) return 'r-ne';
+  if (ab.indexOf('EXTERNO') !== -1) return 'r-cqext';
+  return null;
+}
+
+function showDiag(msg) {
+  var el = document.getElementById('diagMsg');
+  if (el) { el.textContent = msg; el.style.display = 'block'; }
+}
+
+// Extrai valor de campo simples ou objeto SharePoint {Value:...}
+function fieldVal(f) {
+  if (!f) return '';
+  if (typeof f === 'object') return f.Value || '';
+  return String(f);
+}
+
+async function fetchFromSharePoint() {
+  // 1ª tentativa: Power Automate (sem login, funciona de qualquer lugar)
+  try {
+    var ctrl = new AbortController();
+    var t = setTimeout(function(){ ctrl.abort(); }, 20000);
+    var resp = await fetch(FLOW_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{}',
+      signal: ctrl.signal
+    });
+    clearTimeout(t);
+    if (resp.ok) {
+      var outer = await resp.json();
+      var arr = JSON.parse(outer.data);
+      if (Array.isArray(arr) && arr.length > 0) {
+        console.log('[Organograma] Dados via Power Automate:', arr.length, 'itens');
+        return arr;
+      }
+    }
+  } catch(e) {
+    console.warn('[Organograma] Flow falhou, tentando SharePoint direto:', e.message);
+  }
+
+  showDiag('Falha ao buscar dados do flow.');
+  return null;
+}
+
+function tryFetchAndRebuild() {
+  return fetchFromSharePoint().then(function(items) {
+    if (!items) return false;
+
+    // Reconstrói LEADERS via BFS usando Respondepara_x003a_ (hierarquia real)
+    var managerIdSet = {};
+    items.forEach(function(item) {
+      var sup = parseInt(item['Respondepara_x003a_'], 10);
+      if (sup && sup > 0) managerIdSet[sup] = true;
+    });
+    var byId = {};
+    items.forEach(function(item) { byId[item.ID] = item; });
+    var root = null;
+    for (var ri = 0; ri < items.length; ri++) {
+      var rs = parseInt(items[ri]['Respondepara_x003a_'], 10);
+      if (!rs || rs === 0) { root = items[ri]; break; }
+    }
+    LEADERS = [];
+    if (root) {
+      var nivelClasses = ['lv0','lv1','lv2','lv2'];
+      var bfsQueue = [{ item: root, level: 0, parentId: null }];
+      var bfsVisited = {};
+      while (bfsQueue.length > 0) {
+        var bfsNode = bfsQueue.shift();
+        if (bfsVisited[bfsNode.item.ID]) continue;
+        bfsVisited[bfsNode.item.ID] = true;
+        var bfsCC = bfsNode.item.C_x00f3_digodoCC ? String(bfsNode.item.C_x00f3_digodoCC) : null;
+        var bfsCCFmt = bfsCC && bfsCC.length > 1 ? (bfsCC.charAt(0) + '.' + bfsCC.slice(1)) : null;
+        LEADERS.push({
+          id: 'l' + bfsNode.item.ID,
+          spId: bfsNode.item.ID,
+          nome: (bfsNode.item.Nome0 || '').trim().toUpperCase(),
+          cargo: fieldVal(bfsNode.item.Cargo).trim().toUpperCase(),
+          dept: fieldVal(bfsNode.item.GrupodoCentrodeCusto).trim() || 'AT/SAC/CQ',
+          nivel: nivelClasses[Math.min(bfsNode.level, nivelClasses.length - 1)],
+          cc: bfsCCFmt,
+          level: bfsNode.level,
+          parentId: bfsNode.parentId
+        });
+        items.filter(function(i) {
+          return parseInt(i['Respondepara_x003a_'], 10) === bfsNode.item.ID && managerIdSet[i.ID];
+        }).sort(function(a, b) { return a.ID - b.ID; })
+        .forEach(function(child) {
+          bfsQueue.push({ item: child, level: bfsNode.level + 1, parentId: 'l' + bfsNode.item.ID });
+        });
+      }
+    }
+
+    // Clear all pessoas arrays
+    REGIONS.forEach(function(r) { r.pessoas = []; });
+
+    items.forEach(function(item) {
+      var ab    = (item.Abrang_x00ea_ncia || '').trim().toUpperCase();
+      var grupo = fieldVal(item.GrupodoCentrodeCusto).trim().toUpperCase();
+      var cargo = fieldVal(item.Cargo).trim().toUpperCase();
+      var nome  = (item.Nome0 || '').trim();
+
+      if (!ab) return; // leaders processed above
+
+      var rid = categorize(ab, grupo, cargo);
+      if (!rid) return;
+
+      var region = null;
+      for (var i = 0; i < REGIONS.length; i++) { if (REGIONS[i].id === rid) { region = REGIONS[i]; break; } }
+      if (!region) return;
+
+      var cc = item.C_x00f3_digodoCC ? String(item.C_x00f3_digodoCC) : null;
+      var ccFmt = cc ? (cc.charAt(0) + '.' + cc.slice(1)) : null;
+      var placa = (item.Placasve_x00ed_culos || '').trim();
+      var isVaga = nome.toUpperCase() === 'VAGA EM ABERTO';
+
+      region.pessoas.push({
+        id: 'sp' + item.ID,
+        nome: nome.toUpperCase(),
+        cargo: cargo,
+        dept: fieldVal(item.GrupodoCentrodeCusto) || 'AT',
+        cc: ccFmt,
+        placa: (placa && placa !== 'N/A') ? placa : null,
+        vaga: isVaga
+      });
+    });
+
+    return true; // data changed
+  });
+}
+
+
+// Verifica mudanças — via flow, sempre busca e compara total de pessoas
+function verificarMudanca() {
+  return tryFetchAndRebuild();
+}
+
+function manualRefresh() {
+  var btn = document.getElementById('refreshBtn');
+  if (btn) btn.style.opacity = '.4';
+  tryFetchAndRebuild().then(function(result) {
+    if (btn) btn.style.opacity = '';
+    if (result === true) {
+      setSyncStatus(true, getTimeStr());
+      render();
+    } else if (result === 'same') {
+      setSyncStatus(true, getTimeStr());
+    }
+  });
+}
+
+// ════════ PANEL ════════
+var activeId = null;
+function selectCard(id, e) {
+  if (e) e.stopPropagation();
+  if (activeId) ['c-','ldr-','m-'].forEach(function(pfx){ var el=document.getElementById(pfx+activeId); if(el) el.classList.remove('active'); });
+  activeId = id;
+  ['c-','ldr-','m-'].forEach(function(pfx){ var el=document.getElementById(pfx+id); if(el) el.classList.add('active'); });
+  var p = allPeople[id]; if (!p) return;
+
+  var isLdr = LEADERS.some(function(l){ return l.id === id; });
+  var bc = isLdr
+    ? [{label:'ESAF'},{label:p.nome}]
+    : [{label:'ESAF'}].concat(LEADERS.map(function(l){ return {label:l.nome}; })).concat([{label:p.vaga?'Vaga em Aberto':p.nome}]);
+  document.getElementById('breadcrumb').innerHTML = bc.map(function(b,i){
+    return i===bc.length-1
+      ? '<span class="bc-name">'+b.label+'</span>'
+      : '<span>'+b.label+'</span><span class="bc-sep"> › </span>';
+  }).join('');
+
+  var avColors = {
+    lv0:'#1a2035',lv1:'#3d7fff',lv2:'#0ea5d9',
+    'lv-at':'#10b981','lv-sac':'#f59e0b','lv-sgq':'#6366f1',
+    'lv-cq':'#3b82f6','lv-pvc':'#14b8a6','lv-cqadm':'#8b5cf6',
+    'lv-fi':'#06b6d4','lv-fi2':'#0284c7','lv-fi3':'#38bdf8',
+    'lv-co':'#84cc16','lv-co2':'#16a34a',
+    'lv-sp':'#ef4444','lv-sp2':'#fb923c',
+    'lv-ne':'#a855f7','lv-cqext':'#ec4899'
+  };
+  var avEl = document.getElementById('pAv');
+  avEl.textContent = initials(p.nome);
+  var cls = p.nivel || (function(){ var r=REGIONS.filter(function(r){ return r.pessoas.filter(function(x){ return x.id===id; }).length; })[0]; return r?r.colorClass:null; })() || 'lv-at';
+  avEl.style.background = avColors[cls] || '#10b981';
+  avEl.style.color = '#fff';
+
+  document.getElementById('pName').textContent = p.vaga ? 'Vaga em Aberto' : p.nome;
+  document.getElementById('pRole').textContent = p.cargo;
+
+  var regLabel = '—';
+  REGIONS.forEach(function(r){ if(r.pessoas.filter(function(x){ return x.id===id; }).length) regLabel=r.label; });
+
+  var rows = [
+    { lbl:'Departamento', val:p.dept||'—',    ic:deptIco() },
+    { lbl:'Abrangência',  val:regLabel,         ic:pinIco()  },
+    { lbl:'CC',           val:p.cc||'—',        ic:ccIco(), mono:true },
+    { lbl:'Status', val:p.vaga?'&#x1F7E1; Vaga em Aberto':'&#x1F7E2; Ativo', ic:okIco() },
+  ];
+  if (p.placa && p.placa !== 'N/A') rows.splice(3,0,{ lbl:'Veículo / Placa', val:p.placa, ic:carIco(), mono:true });
+
+  document.getElementById('pBody').innerHTML = rows.map(function(r){
+    return '<div class="pb-row"><div class="pb-ic">'+r.ic+'</div>'+
+      '<div><div class="pb-lbl">'+r.lbl+'</div><div class="pb-val'+(r.mono?' mono':'')+'">'+r.val+'</div></div></div>';
+  }).join('');
+  document.getElementById('panel').classList.add('open');
+}
+function closePanel(){ document.getElementById('panel').classList.remove('open'); }
+function deptIco(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>'; }
+function pinIco() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>'; }
+function okIco()  { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>'; }
+function ccIco()  { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>'; }
+function carIco() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v9a2 2 0 0 1-2 2h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>'; }
+
+// ════════ SEARCH ════════
+var st;
+function doSearch(q, resultEl) {
+  document.querySelectorAll('.card.highlight').forEach(function(c){ c.classList.remove('highlight'); });
+  if (resultEl) resultEl.textContent = '';
+  if (!q) return;
+  var ql = q.toLowerCase(), found = 0, firstId = null;
+  Object.values(allPeople).forEach(function(p){
+    if ([p.nome,p.cargo,p.dept,p.placa||''].some(function(f){ return (f||'').toLowerCase().indexOf(ql)!==-1; })){
+      ['c-','ldr-','m-'].forEach(function(pfx){
+        var el = document.getElementById(pfx+p.id);
+        if (el){
+          el.classList.add('highlight'); found++;
+          if (!firstId){
+            firstId = p.id;
+            var sec = el.closest('.mob-section'); if(sec) sec.classList.add('open');
+            setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'center'}); },150);
+          }
+        }
+      });
+    }
+  });
+  if (resultEl) resultEl.textContent = found ? found+' resultado'+(found>1?'s':'') : 'Não encontrado';
+}
+document.getElementById('si').addEventListener('input',function(){ clearTimeout(st); var v=this.value.trim(); st=setTimeout(function(){ doSearch(v,document.getElementById('scount')); },200); });
+document.getElementById('mobSi').addEventListener('input',function(){ clearTimeout(st); var v=this.value.trim(); st=setTimeout(function(){ doSearch(v,document.getElementById('mobResult')); },200); });
+
+// ════════ DRAG + ZOOM ════════
+var scene  = document.getElementById('scene');
+var canvas = document.getElementById('canvas');
+
+function applyT(){
+  canvas.style.transform = 'translate('+tx+'px,'+ty+'px) scale('+sc+')';
+  document.getElementById('zl').textContent = Math.round(sc*100)+'%';
+}
+scene.addEventListener('mousedown',function(e){
+  if (e.button!==0||e.target.closest('.card')||e.target.closest('.grp-header')||e.target.closest('#panel')) return;
+  drag=true; sx=e.clientX; sy=e.clientY; stx=tx; sty=ty; scene.classList.add('dragging');
+});
+window.addEventListener('mousemove',function(e){ if(!drag) return; tx=stx+(e.clientX-sx); ty=sty+(e.clientY-sy); applyT(); });
+window.addEventListener('mouseup',function(){ drag=false; scene.classList.remove('dragging'); });
+scene.addEventListener('wheel',function(e){
+  e.preventDefault();
+  var delta = e.deltaY > 0 ? -.08 : .08;
+  // Zoom toward cursor
+  var mx = e.clientX - scene.getBoundingClientRect().left;
+  var my = e.clientY - scene.getBoundingClientRect().top;
+  var newSc = Math.min(2, Math.max(.12, sc+delta));
+  tx = mx - (mx-tx) * (newSc/sc);
+  ty = my - (my-ty) * (newSc/sc);
+  sc = newSc;
+  applyT();
+},{passive:false});
+
+var ltd = null;
+scene.addEventListener('touchstart',function(e){ if(e.touches.length===1){ drag=true; sx=e.touches[0].clientX; sy=e.touches[0].clientY; stx=tx; sty=ty; } });
+scene.addEventListener('touchmove',function(e){
+  if (e.touches.length===2){
+    var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+    if(ltd) sc=Math.min(2,Math.max(.12,sc*(d/ltd)));
+    ltd=d; applyT();
+  } else if(drag&&e.touches.length===1){
+    tx=stx+(e.touches[0].clientX-sx); ty=sty+(e.touches[0].clientY-sy); applyT();
+  }
+});
+scene.addEventListener('touchend',function(e){ drag=false; ltd=null; });
+
+function render() {
+  renderKPIs();
+  allPeople = {};
+  if (isMobile()) {
+    buildMobile();
+  } else {
+    buildDesktop();
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ drawConnectors(); applyFilter(); }); });
+  }
+}
+
+function startPolling() {
+  setInterval(function() {
+    verificarMudanca().then(function(r) {
+      if (r === true) {
+        setSyncStatus(true, getTimeStr());
+        render();
+      } else if (r === 'same') {
+        setSyncStatus(true, getTimeStr());
+      }
+    });
+  }, 300000); // 5 min — preserva cota do Power Automate
+}
+
+// ── Inicialização ──
+tryFetchAndRebuild().then(function(result) {
+  if (result === true) {
+    setSyncStatus(true, getTimeStr());
+  } else {
+    setSyncStatus(false, new Date().toLocaleDateString('pt-BR') + ' (local)');
+  }
+  render();
+  startPolling();
+});
+</script>
+</body>
+</html>                                                                                                                                                                                                                                                                
